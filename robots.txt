@@ -1,0 +1,13 @@
+# People and search engines are welcome. Crawlers that collect pages to train AI models are not.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: meta-externalagent
+User-agent: Amazonbot
+Disallow: /
+
+User-agent: *
+Allow: /

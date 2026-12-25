@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sure - Car Locator with AR · Try its features</title>
+<meta name="description" content="Try the car finder in your browser: the AR arrow, saving a spot, parking photos, widgets, walking routes and the compass, on iPhone and iPhone Duo.">
+<meta name="theme-color" content="#2e4450">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Find your parked car">
+<meta property="og:description" content="Sure - Car Locator with AR: try the arrow, the widget, the walking route and more, on iPhone and iPhone Duo.">
+<meta property="og:image" content="https://hgtlzyc.github.io/car-locator/media/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/img/icon-48.png">
+<link rel="apple-touch-icon" href="media/img/icon-180.png">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+<script src="assets/demos.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main" data-zh="跳到正文">Skip to the page</a>
+
+<svg class="defs" aria-hidden="true" focusable="false">
+  <symbol id="car" viewBox="-100 -190 200 380"><rect x="-92" y="-72" width="184" height="26" rx="9" fill="currentColor"/><rect x="-80" y="-182" width="160" height="364" rx="50" fill="currentColor"/><path d="M-60-164q60-18 120 0v82q-60-16-120 0z" fill="#fff" opacity=".13"/><path d="M-60-44H60L70-88q-70-16-140 0zM-58 104H58l8 34q-66 14-132 0zM-72-70l9 34V94l-9 24zM72-70l-9 34V94l9 24z" fill="#1b2c38"/><rect x="-56" y="-36" width="112" height="132" rx="20" fill="#fff" opacity=".16"/><path d="M-64-176h28v11h-28zM36-176h28v11H36z" fill="#fff3b8"/><path d="M-64 168h28v10h-28zM36 168h28v10H36z" fill="#e0342f"/></symbol>
+  <linearGradient id="pin-red" gradientUnits="userSpaceOnUse" x1="0" y1="-50" x2="0" y2="0"><stop offset="0" stop-color="#c52626"/><stop offset="1" stop-color="#7a2140"/></linearGradient>
+</svg>
+
+<!-- The App Store badge is Apple's own artwork. Its rules: one badge at a time, 40 px or higher, room around it, never changed or animated. -->
+<header class="bar">
+  <a class="name" href="#top" aria-label="Car Locator, back to the start" data-zh-label="停车位置记录，回到开头"><img src="media/img/icon-48.png" alt="" width="28" height="28"><span data-zh="停车位置记录">Car Locator</span></a>
+  <a class="reach" href="#end" data-zh="联系">Contact</a>
+  <a class="badge" href="https://apps.apple.com/app/id1495605423"><img src="media/img/app-store-badge.svg" alt="Download on the App Store" data-zh-alt="在 App Store 下载" width="120" height="40"></a>
+</header>
+
+<!-- The way through the page, drawn like the app's route: a stop for each section, and the pin where you are -->
+<nav class="rail" aria-label="Page sections" data-zh-label="页面章节">
+  <ol>
+    <li><a href="#top"><span data-zh="起点">Start</span><i></i></a></li>
+    <li><a href="#app"><span data-zh="箭头">Arrow</span><i></i></a></li>
+    <li><a href="#spot"><span data-zh="停车位">Spot</span><i></i></a></li>
+    <li><a href="#photo"><span data-zh="照片">Photo</span><i></i></a></li>
+    <li><a href="#widget"><span data-zh="小组件">Widget</span><i></i></a></li>
+    <li><a href="#route"><span data-zh="路线">Route</span><i></i></a></li>
+    <li><a href="#compass"><span data-zh="指南针">Compass</span><i></i></a></li>
+    <li><a href="#duo"><span>iPhone Duo</span><i></i></a></li>
+    <li><a href="#screens"><span data-zh="界面">Screens</span><i></i></a></li>
+    <li><a href="#end"><span data-zh="联系">Contact</span><i></i></a></li>
+  </ol>
+  <svg class="pin" viewBox="-11.5 -50.5 23 51" aria-hidden="true"><path d="M0-50C7.2-50 11.05-43.8 11.05-38.8 11.05-31.4 1.3-1.5 0 0-1.3-1.5-11.05-31.4-11.05-38.8-11.05-43.8-7.2-50 0-50Z" fill="url(#pin-red)"/><circle cy="-38.8" r="6.7" fill="#fff"/></svg>
+</nav>
+
+<main id="main">
+
+<!-- The lot: iPhone and iPhone Duo parked side by side, playing the same tour -->
+<section class="lot hero" id="top" aria-labelledby="title">
+  <div class="words wrap">
+    <h1 class="paint" id="title" data-zh="找到您停的车">Find your parked car</h1>
+    <div>
+      <p class="lead"><span data-zh="Sure - 停车位置记录会记住您停车的地方，再透过相机画面为您指路。您可以在这里体验它在 iPhone 和 iPhone Duo 上的功能，也可以">Sure - Car Locator with AR remembers where you parked and points the way back through your camera. Try its features here, on iPhone and iPhone Duo, or </span><a href="https://apps.apple.com/app/id1495605423" data-zh="在 App Store 下载正式 App">download the actual app on the App&nbsp;Store</a><span data-zh="。">.</span></p>
+      <p class="actions"><a class="sign" href="#app" data-zh="体验功能">Try the features</a><a class="badge" href="https://apps.apple.com/app/id1495605423"><img src="media/img/app-store-badge.svg" alt="Download on the App Store" data-zh-alt="在 App Store 下载" width="120" height="40"></a></p>
+      <fieldset class="pick tongue" data-language hidden><legend data-zh="语言">Language</legend><label><input type="radio" name="language-top" value="en" checked><span lang="en">English</span></label><label><input type="radio" name="language-top" value="zh"><span lang="zh-Hans">简体中文</span></label></fieldset>
+    </div>
+  </div>
+  <div class="bays" data-tour>
+    <div class="bay taken" aria-hidden="true"><svg class="car orange"><use href="#car"/></svg></div>
+    <figure class="bay">
+      <figcaption class="paint" lang="en">iPhone</figcaption>
+      <div class="device iphone"><img src="media/screens/iphone-en-arrow.avif" srcset="media/screens/iphone-en-arrow-s.avif 440w, media/screens/iphone-en-arrow.avif 880w" sizes="280px" alt="The app on iPhone: a red arrow on the sidewalk points to a parked car, 20 meters away" data-zh-alt="iPhone 上的画面：人行道上的红色箭头指向 20 米外停着的车" width="880" height="1800"></div>
+    </figure>
+    <figure class="bay wide">
+      <figcaption class="paint" lang="en">iPhone Duo</figcaption>
+      <div class="device open"><img src="media/screens/open-en-arrow.avif" srcset="media/screens/open-en-arrow-s.avif 952w, media/screens/open-en-arrow.avif 1902w" sizes="(max-width: 760px) 92vw, 720px" alt="The same screen on an open iPhone Duo" data-zh-alt="展开的 iPhone Duo 上的同一画面" width="1902" height="1338"></div>
+      <div class="chips" data-chips hidden></div>
+    </figure>
+    <div class="bay taken" aria-hidden="true"><svg class="car blue"><use href="#car"/></svg></div>
+  </div>
+  <div class="hedge" aria-hidden="true"></div>
+</section>
+
+<!-- The app: walk the street -->
+<section class="level blue" id="app" aria-labelledby="app-title">
+  <svg class="shape" viewBox="0 0 600 900" aria-hidden="true"><path d="M300 0l300 330-150-14 30 584H120l30-584L0 330z"/></svg>
+  <div class="wrap split">
+    <div class="words">
+      <h2 id="app-title" data-zh="找不到车？跟着箭头走">Heading back? Follow the arrow</h2>
+      <p class="lead" data-zh="举起手机，箭头会在相机画面里指向您的车，距离随着脚步更新。用滑块四处看看，再往前走。">The app points at your car through the camera, with the distance on screen as you walk. Look around with the sliders, then start walking.</p>
+    </div>
+    <div class="street">
+      <div class="device iphone" id="walk-frame">
+        <img src="media/screens/iphone-en-arrow.avif" srcset="media/screens/iphone-en-arrow-s.avif 440w, media/screens/iphone-en-arrow.avif 880w" sizes="330px" alt="The app’s main screen: a red arrow on the sidewalk, a green beam and a red pin on a parked blue car, 20 meters away" data-zh-alt="App 主画面：人行道上的红色箭头、绿色光束，以及 20 米外蓝色汽车上的红色图钉" width="880" height="1800" loading="lazy">
+        <canvas id="street" hidden></canvas>
+      </div>
+    </div>
+    <div class="wheelhouse">
+      <form class="panel" data-walk-controls hidden>
+        <label class="slide"><span data-zh="走向车子">Walk to the car</span><input type="range" id="walk" min="0" max="100" value="0" step="1"><output id="walk-out" for="walk"></output></label>
+        <label class="slide"><span data-zh="左右看">Look left or right</span><input type="range" id="look" min="-100" max="100" value="0" step="1"><output id="look-out" for="look"></output></label>
+        <label class="slide"><span data-zh="上下看">Look up or down</span><input type="range" id="tilt" min="-100" max="100" value="0" step="1"><output id="tilt-out" for="tilt"></output></label>
+        <label class="slide"><span data-zh="箭头大小">Arrow size</span><input type="range" id="size" min="60" max="160" value="100" step="5"><output id="size-out" for="size"></output></label>
+        <div class="row">
+          <button type="button" id="beam" aria-pressed="true" data-zh="绿色光束">Green beam</button>
+          <button type="button" id="needle" aria-pressed="false" data-zh="指南针">Compass</button>
+        </div>
+        <fieldset class="pick" id="units"><legend data-zh="距离单位">Distance units</legend>
+          <label><input type="radio" name="units" value="metric" checked><span data-zh="公制">Metric</span></label>
+          <label><input type="radio" name="units" value="imperial"><span data-zh="英制">Imperial</span></label>
+        </fieldset>
+        <fieldset class="pick" id="walk-device"><legend data-zh="屏幕">Screen</legend>
+          <label><input type="radio" name="walk-device" value="iphone" checked><span>iPhone</span></label>
+          <label><input type="radio" name="walk-device" value="closed"><span data-zh="Duo 合上">Duo closed</span></label>
+          <label><input type="radio" name="walk-device" value="open"><span data-zh="Duo 展开">Duo open</span></label>
+        </fieldset>
+      </form>
+      <p class="small" data-zh="在 App 里，轻点屏幕可显示或隐藏光束，双指捏合可调整箭头大小。这里是静态图片上的简化版。">In the app, a tap shows or hides the beam and a pinch resizes the arrow. This is a simplified version over a still picture.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Features, in the colors of the videos. A clip replaces each picture as soon as it can play. -->
+<section class="level teal" id="spot" aria-labelledby="spot-title">
+  <svg class="shape" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M0 0h1200v18H0zM60 0h18v560H60zM330 0h18v560h-18zM600 0h18v560h-18zM870 0h18v560h-18zM1140 0h18v560h-18z"/></svg>
+  <div class="wrap">
+    <div class="intro"><h2 id="spot-title" data-zh="停在哪一格，就标哪一格">Drop a pin on your exact spot</h2><p class="lead" data-zh="移动地图，让红色十字对准您的车位，然后保存。卫星图能看清每一个车位；GPS 信号弱时，也可以自己选准位置。">Slide the map until the red cross sits on your parking space, then save. Satellite view shows single spaces, and you can pick the spot by hand when the GPS signal is weak.</p></div>
+    <div class="pair" data-clip="spot">
+      <div class="device iphone"><img src="media/screens/iphone-en-spot.avif" srcset="media/screens/iphone-en-spot-s.avif 440w, media/screens/iphone-en-spot.avif 880w" sizes="280px" alt="A satellite map with a red cross on one parking space, on iPhone" data-zh-alt="iPhone 上的卫星图，红色十字对准一个车位" width="880" height="1800" loading="lazy"></div>
+      <div class="device open"><img src="media/screens/open-en-spot.avif" srcset="media/screens/open-en-spot-s.avif 952w, media/screens/open-en-spot.avif 1902w" sizes="(max-width: 760px) 92vw, 760px" alt="The same map on an open iPhone Duo" data-zh-alt="展开的 iPhone Duo 上的同一张地图" width="1902" height="1338" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="level orange" id="photo" aria-labelledby="photo-title">
+  <svg class="shape" viewBox="0 0 700 620" aria-hidden="true"><path d="M30 60L640 0l60 560L90 620z"/></svg>
+  <div class="wrap">
+    <div class="intro"><h2 id="photo-title" data-zh="随手拍一张，回来更好找">Snap it now, spot it later</h2><p class="lead" data-zh="拍下楼层、柱子编号或旁边的店铺。第一张照片拍完就自动保存，并显示在地图、详情和小组件里。">Add a photo of the level, the pillar or the shop next door. The first one saves itself as soon as you take it, and it shows up on the map, in the details and in the widget.</p></div>
+    <div class="pair" data-clip="photo">
+      <div class="device iphone"><img src="media/screens/iphone-en-photo.avif" srcset="media/screens/iphone-en-photo-s.avif 440w, media/screens/iphone-en-photo.avif 880w" sizes="280px" alt="The same photo sheet on iPhone" data-zh-alt="iPhone 上的同一照片页面" width="880" height="1800" loading="lazy"></div>
+      <div class="device open"><img src="media/screens/open-en-photo.avif" srcset="media/screens/open-en-photo-s.avif 952w, media/screens/open-en-photo.avif 1902w" sizes="(max-width: 760px) 92vw, 760px" alt="The parking photo sheet over the map on an open iPhone Duo" data-zh-alt="展开的 iPhone Duo 上，地图上方的停车照片页面" width="1902" height="1338" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="level indigo" id="widget" aria-labelledby="widget-title">
+  <svg class="shape" viewBox="0 0 600 600" aria-hidden="true"><rect width="600" height="600" rx="140"/></svg>
+  <div class="wrap">
+    <div class="intro"><h2 id="widget-title" data-zh="车停哪里，一眼就知道">Your spot at a glance</h2><p class="lead" data-zh="照片、地址和已停时长，直接显示在主屏幕上。轻点一下，就能在地图上看到回去的路。">The photo, the address and how long you’ve been parked, right on the Home Screen. A tap opens the map with the way back.</p></div>
+    <div class="pair" data-clip="widget">
+      <div class="device iphone"><img src="media/screens/iphone-en-widget.avif" srcset="media/screens/iphone-en-widget-s.avif 440w, media/screens/iphone-en-widget.avif 880w" sizes="280px" alt="The parking widgets on the Home Screen of an iPhone" data-zh-alt="iPhone 主屏幕上的停车小组件" width="880" height="1800" loading="lazy"></div>
+      <div class="device open"><img src="media/screens/open-en-widget.avif" srcset="media/screens/open-en-widget-s.avif 952w, media/screens/open-en-widget.avif 1902w" sizes="(max-width: 760px) 92vw, 760px" alt="The same widgets on an open iPhone Duo" data-zh-alt="展开的 iPhone Duo 上的同一组小组件" width="1902" height="1338" loading="lazy"></div>
+    </div>
+    <div class="try" data-widget hidden>
+      <h3 data-zh="试试小组件">Try the widget</h3>
+      <div class="homescreen"><button type="button" class="tile medium" id="tile-medium"></button><button type="button" class="tile little" id="tile-small"></button></div>
+      <div class="keys">
+      <fieldset class="pick tall" id="widget-state"><legend data-zh="保存了什么？">What’s saved?</legend>
+        <label><input type="radio" name="widget-state" value="photo" checked><span data-zh="位置和照片">A spot with a photo</span></label>
+        <label><input type="radio" name="widget-state" value="plain"><span data-zh="只有位置">A spot without one</span></label>
+        <label><input type="radio" name="widget-state" value="none"><span data-zh="还没有保存">Nothing yet</span></label>
+      </fieldset>
+      </div>
+      <p class="caption" id="widget-caption" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="level green" id="route" aria-labelledby="route-title">
+  <svg class="shape" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-40 640C180 620 160 400 380 390s200 160 400 110 120-330 460-400"/></svg>
+  <div class="wrap">
+    <div class="intro"><h2 id="route-title" data-zh="回到车旁的路，一图看清">See the whole way back</h2><p class="lead" data-zh="地图会画出走到车旁的步行路线，并随着您的移动更新。一个按钮就能在您的位置和完整路线之间切换，图标始终显示下一步会做什么。">The map draws the walking route to your car and keeps it current as you move. One button switches between where you are and the whole route, and it always shows what it will do next.</p></div>
+    <div class="pair">
+      <div class="device iphone"><img src="media/screens/iphone-en-route.avif" srcset="media/screens/iphone-en-route-s.avif 440w, media/screens/iphone-en-route.avif 880w" sizes="280px" alt="The same walking route on iPhone" data-zh-alt="iPhone 上的同一条步行路线" width="880" height="1800" loading="lazy"></div>
+      <div class="device open"><img src="media/screens/open-en-route.avif" srcset="media/screens/open-en-route-s.avif 952w, media/screens/open-en-route.avif 1902w" sizes="(max-width: 760px) 92vw, 760px" alt="A walking route on an open iPhone Duo, from your location to the parked car and its photo" data-zh-alt="展开的 iPhone Duo 上的步行路线：从您的位置到停着的车和它的照片" width="1902" height="1338" loading="lazy"></div>
+    </div>
+    <div class="try" data-mapdemo hidden>
+      <h3 data-zh="试试地图按钮">Try the map button</h3>
+      <div class="mapbox"><svg class="mapview" id="mapview" viewBox="0 0 640 450" role="img" aria-label="A drawing of the map with you, your car and the route between you" data-zh-label="示意地图：您、您的车和两者之间的路线"><g id="mapworld"><rect x="-900" y="-900" width="2600" height="2400" fill="#a9dc78"/><path d="M-300 60C-60 40 60 130 200 120S420 20 960 60" fill="none" stroke="#fff" stroke-width="16"/><path d="M120-400C100-100 140 220 90 900M430-400c30 260-50 420 20 1300" fill="none" stroke="#fff" stroke-width="16"/><path d="M-300 330C40 300 260 360 960 300" fill="none" stroke="#7f8a90" stroke-width="30"/><g fill="#8fc861"><circle cx="300" cy="230" r="34"/><circle cx="350" cy="205" r="26"/><circle cx="560" cy="180" r="30"/><circle cx="10" cy="210" r="30"/><circle cx="230" cy="-20" r="26"/><circle cx="200" cy="430" r="30"/></g><g id="maproute"><path d="M112 128C130 210 108 270 104 322 230 316 330 340 452 326 440 380 446 400 450 420" fill="none" stroke="#1673c8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M450 420c-3-14-20-22-20-40a20 20 0 1140 0c0 18-17 26-20 40z" fill="#d62338"/><circle cx="450" cy="380" r="7" fill="#fff"/></g><circle cx="112" cy="128" r="14" fill="#fff"/><circle cx="112" cy="128" r="9.500" fill="#0a84ff"/></g></svg><button type="button" class="glass" id="mapbutton"><svg viewBox="0 0 100 100" aria-hidden="true"><g id="mapicon"></g></svg></button></div>
+      <div class="keys"><div class="row"><button type="button" id="map-tap" data-zh="轻点地图按钮">Tap the map button</button><button type="button" id="map-forget" aria-pressed="false"></button></div>
+      <div class="moves" role="group" aria-label="Move your view" data-zh-label="移动视野"><span data-zh="移动视野">Move your view</span><div class="pad"><div class="cross"><svg viewBox="0 0 138 138" aria-hidden="true"><path d="M47 47V11a10 10 0 0110-10h24a10 10 0 0110 10v36h36a10 10 0 0110 10v24a10 10 0 01-10 10H91v36a10 10 0 01-10 10H57a10 10 0 01-10-10V91H11A10 10 0 011 81V57a10 10 0 0110-10z"/><circle cx="69" cy="69" r="8"/></svg><button type="button" data-way="up" aria-label="Look further up" data-zh-label="向上看"><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path d="M8 14V2M3 7l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-way="left" aria-label="Look further left" data-zh-label="向左看"><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path d="M14 8H2M7 3 2 8l5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-way="right" aria-label="Look further right" data-zh-label="向右看"><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-way="down" aria-label="Look further down" data-zh-label="向下看"><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="zoom"><button type="button" data-way="out" aria-label="Zoom out" data-zh-label="缩小"><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path d="M2.500 8h11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-way="in" aria-label="Zoom in" data-zh-label="放大"><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path d="M2.500 8h11M8 2.500v11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div></div>
+      <p class="caption" id="map-caption" aria-live="polite"></p>
+    </div>
+    <div class="try flip" data-morph hidden>
+      <div class="glass-stage"><img src="media/img/closeup.avif" alt="" width="1200" height="1322" loading="lazy"><button type="button" class="glass" id="morph"><svg viewBox="0 0 100 100" aria-hidden="true"><g id="morphicon"></g></svg></button></div>
+      <div class="say"><h3 data-zh="再来玩玩这个按钮">Now play with it</h3>
+      <p data-zh="按钮始终显示下一次轻点会做什么，所以图标会在半秒内从准星变成路线，再变回来。轻点它，或者拖动滑块慢慢看。">The button always shows what a tap will do next, so its icon turns from a target into a route and back in half a second. Tap it, or drag through the animation yourself.</p>
+      <label class="slide"><span data-zh="拖动看动画">Move through it</span><input type="range" id="morph-at" min="0" max="100" value="0" step="1"><output id="morph-out" for="morph-at"></output></label>
+      <div class="row"><button type="button" id="morph-play" data-zh="播放">Play</button><button type="button" id="morph-slow" aria-pressed="false" data-zh="慢动作">Slow motion</button></div>
+      <p class="caption" id="morph-caption" aria-live="polite"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="level navy" id="compass" aria-labelledby="compass-title">
+  <svg class="shape" id="dial" viewBox="-300 -300 600 600" aria-hidden="true"><circle r="298"/><circle r="214" class="in"/><g id="dial-marks"></g></svg>
+  <div class="wrap">
+    <div class="intro"><h2 id="compass-title" data-zh="举起手机，就是指南针">Turn your view into a compass</h2><p class="lead" data-zh="向上滑动，3D 指南针就会出现在您周围，箭头仍然指着车。这个 3D 模型专为本 App 制作，中英文各有自己的字样。">Swipe up and a 3D compass appears around you, with the arrow still on the car. It’s a 3D model made for this app, with its own lettering for English and Chinese.</p></div>
+    <div class="pair" data-clip="compass">
+      <div class="device iphone"><img src="media/screens/iphone-en-compass.avif" srcset="media/screens/iphone-en-compass-s.avif 440w, media/screens/iphone-en-compass.avif 880w" sizes="280px" alt="Large compass letters and degrees standing in the street, on iPhone" data-zh-alt="iPhone 上，街道中立着大大的方位文字和度数" width="880" height="1800" loading="lazy"></div>
+      <div class="device open"><img src="media/screens/open-en-compass.avif" srcset="media/screens/open-en-compass-s.avif 952w, media/screens/open-en-compass.avif 1902w" sizes="(max-width: 760px) 92vw, 760px" alt="The same compass on an open iPhone Duo" data-zh-alt="展开的 iPhone Duo 上的同一个指南针" width="1902" height="1338" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- iPhone Duo: fold it -->
+<section class="floor" id="duo" aria-labelledby="duo-title">
+  <div class="wrap">
+    <div class="intro"><h2 id="duo-title" data-zh="一个 App，三块屏幕">One app, three screens</h2>
+    <p class="lead" data-zh="iPhone Duo 外面是竖屏，里面是宽屏。这个 App 两块屏幕都适配，在 iPhone 上也一样好用。选一个功能，再把手机折起来看看。">iPhone Duo has a tall screen outside and a wide one inside. The app fits both, and iPhone too. Pick a part of the app, then fold the phone.</p></div>
+    <div class="fold-stage" data-fold hidden>
+      <div class="table">
+        <figure class="stand"><figcaption>iPhone</figcaption><div class="device iphone"><img id="fold-iphone" alt="" width="880" height="1800"></div></figure>
+        <figure class="stand book">
+          <figcaption>iPhone Duo</figcaption>
+          <div class="scene"><div class="fold" id="fold">
+            <div class="device open whole"><img id="fold-whole" alt="" width="1902" height="1338"></div>
+            <div class="half"><div class="pane"><img id="fold-right" alt="" width="1902" height="1338"></div></div>
+            <div class="cover">
+              <div class="face outside"><div class="device closed"><img id="fold-outside" alt="" width="932" height="1356"></div></div>
+              <div class="face inside"><div class="pane"><img id="fold-left" alt="" width="1902" height="1338"></div></div>
+            </div>
+          </div></div>
+        </figure>
+      </div>
+      <div class="keys">
+      <div class="tabs" id="fold-tabs" role="group" aria-label="Part of the app" data-zh-label="App 的功能"></div>
+      <div class="controls">
+        <label class="slide"><span data-zh="折叠">Fold</span><input type="range" id="hinge" min="0" max="180" value="180" step="1"><output id="hinge-out" for="hinge"></output></label>
+        <button type="button" id="fold-button"></button>
+      </div>
+      </div>
+      <p class="caption" id="fold-caption" aria-live="polite"></p>
+    </div>
+    <!-- The parts of the app, and what each is like on iPhone Duo. The stage above and the gallery are built from this list. -->
+    <dl class="parts" id="parts">
+      <div data-scene="arrow"><dt data-zh="箭头">Arrow</dt><dd data-zh="相机画面铺满您正在用的屏幕；展开手机时，箭头仍然指着您的车。">The camera fills whichever screen you use, and the arrow stays on your car when you unfold the phone.</dd></div>
+      <div data-scene="spot"><dt data-zh="停车位">Spot</dt><dd data-zh="展开或合上手机，地图显示的仍是同一个地方。">Open or close the phone, and the map still shows the same place.</dd></div>
+      <div data-scene="photo"><dt data-zh="照片">Photo</dt><dd data-zh="内屏外屏都能添加停车照片。">Add a photo of your spot on either screen, inside or outside.</dd></div>
+      <div data-scene="widget"><dt data-zh="小组件">Widget</dt><dd data-zh="同样两款小组件，内屏外屏的主屏幕都适用。">The same two widgets, at home on both Home Screens.</dd></div>
+      <div data-scene="route"><dt data-zh="路线">Route</dt><dd data-zh="宽屏让路线有更多空间，按钮也靠在一起。">On the wide screen the route gets more room, and the buttons sit close together.</dd></div>
+      <div data-scene="compass"><dt data-zh="指南针">Compass</dt><dd data-zh="把手机横过来再展开，北还是北。">North stays north when you turn the phone on its side and open it.</dd></div>
+      <div data-scene="details"><dt data-zh="详情">Details</dt><dd data-zh="照片、地址和已停时长，两块屏幕上都一目了然。">Your photo, the address and the time parked, easy to read on both screens.</dd></div>
+      <div data-scene="map"><dt data-zh="地图">Map</dt><dd data-zh="红色十字始终在地图正中，图钉会落在哪里一清二楚。">The red cross is always in the middle of the map, so you know exactly where your pin will go.</dd></div>
+    </dl>
+    <div class="also">
+      <div><h3 data-zh="支持两种语言">In two languages</h3><p data-zh="App、小组件，甚至 3D 指南针，都有英文和简体中文。在这里可以切换整个页面：">English and Simplified Chinese in the app, the widgets and even on the 3D compass. Switch this whole page here:</p><fieldset class="pick tongue" data-language hidden><legend data-zh="语言">Language</legend><label><input type="radio" name="language-note" value="en" checked><span lang="en">English</span></label><label><input type="radio" name="language-note" value="zh"><span lang="zh-Hans">简体中文</span></label></fieldset></div>
+      <div><h3 data-zh="支持辅助功能">With accessibility built in</h3><p data-zh="“旁白”会描述您的照片和地图按钮；打开“减弱动态效果”后，动画也会变得平缓。">VoiceOver describes your photos and the map buttons, and animations calm down if you use Reduce Motion.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery: filled from the list of parts above -->
+<section class="floor gallery" id="screens" aria-labelledby="screens-title">
+  <div class="wrap">
+    <h2 id="screens-title" data-zh="每个界面，每种设备">Every screen, on every device</h2>
+    <div class="controls" data-gallery-controls hidden>
+      <fieldset class="pick" id="gallery-device"><legend data-zh="设备">Device</legend>
+        <label><input type="radio" name="gallery-device" value="all" checked><span data-zh="全部">All</span></label><label><input type="radio" name="gallery-device" value="iphone"><span>iPhone</span></label><label><input type="radio" name="gallery-device" value="closed"><span data-zh="Duo 合上">Duo closed</span></label><label><input type="radio" name="gallery-device" value="open"><span data-zh="Duo 展开">Duo open</span></label>
+      </fieldset>
+      <fieldset class="pick" id="gallery-language"><legend data-zh="App 语言">App language</legend>
+        <label><input type="radio" name="gallery-language" value="en" checked><span lang="en">English</span></label><label><input type="radio" name="gallery-language" value="zh"><span lang="zh-Hans">简体中文</span></label>
+      </fieldset>
+    </div>
+    <div class="shots" id="shots"><noscript><p>The gallery needs JavaScript. The screens above show the main parts of the app.</p></noscript></div>
+  </div>
+</section>
+</main>
+
+<footer class="lot end" id="end">
+  <div class="last-bay" aria-hidden="true"><svg class="car blue"><use href="#car"/></svg></div>
+  <div class="wrap">
+    <p class="nearby" data-zh="您的车辆就在附近">Your car is nearby</p>
+    <h2 class="paint" data-zh="谢谢一路同行">Thanks for walking along</h2>
+    <p class="lead" data-zh="作者：Lijia Xu。有问题或想法？欢迎告诉我。">Made by Lijia Xu. Questions or ideas? I’d like to hear them.</p>
+    <p class="actions"><a class="badge" href="https://apps.apple.com/app/id1495605423"><img src="media/img/app-store-badge.svg" alt="Download on the App Store" data-zh-alt="在 App Store 下载" width="120" height="40"></a><a class="sign plain" href="https://www.linkedin.com/in/lijia-xu" data-zh="在 LinkedIn 联系我">Contact me on LinkedIn</a><a class="sign plain" href="https://github.com/hgtlzyc" data-zh="我的 GitHub 主页">My GitHub profile</a><a class="sign line" href="#top"><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path d="M8 14V3M3 8l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-zh="回到顶部">Back to top</span></a></p>
+    <p class="small"><span data-zh="本页的演示为浏览器做了简化，对应版本 ">The demos on this page are simplified for the browser. They show version </span><span data-fact="version">3.6.0</span><span data-zh="。">.</span></p>
+    <p class="small" data-zh="相机画面中的街道是 AI 生成的图片；截图和视频里叠加在上面的内容都来自 App。录屏经过剪短，外面的手机边框只是简单的示意图，并非 Apple 产品。地图图像来自 Apple 地图。">The street in the camera scenes is an AI-generated picture. In the screenshots and videos, everything drawn on top of it comes from the app. The recordings are shortened. The phones around them are plain drawings, not Apple products. Map images from Apple Maps.</p>
+    <p class="small" data-zh="Apple、Apple 标志、App Store 和 iPhone 是 Apple Inc. 在美国及其他国家和地区注册的商标。iPhone Duo 是 Apple Inc. 的商标。">Apple, the Apple logo, App Store and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries. iPhone Duo is a trademark of Apple Inc.</p>
+  </div>
+</footer>
+
+<dialog id="viewer" aria-label="Screen" data-zh-label="界面"><button type="button" class="close" id="viewer-close" data-zh="关闭">Close</button><div class="device" id="viewer-frame"><img id="viewer-img" alt="" width="880" height="1800"></div><p id="viewer-text"></p><div class="row"><button type="button" id="viewer-prev" data-zh="上一张">Previous</button><button type="button" id="viewer-next" data-zh="下一张">Next</button></div></dialog>
+</body>
+</html>

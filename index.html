@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sure - Car Locator with AR · Try its features</title>
 <meta name="description" content="Try the car finder in your browser: the AR arrow, saving a spot, parking photos, widgets, walking routes and the compass, on iPhone and iPhone Duo.">
-<meta name="theme-color" content="#2e4450">
+<meta name="theme-color" content="#0e5c8b">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Find your parked car">
 <meta property="og:description" content="Sure - Car Locator with AR: try the arrow, the widget, the walking route and more, on iPhone and iPhone Duo.">
@@ -27,7 +27,7 @@
 
 <!-- The App Store badge is Apple's own artwork. Its rules: one badge at a time, 40 px or higher, room around it, never changed or animated. -->
 <header class="bar">
-  <a class="name" href="#top" aria-label="Car Locator, back to the start" data-zh-label="停车位置记录，回到开头"><img src="media/img/icon-48.png" alt="" width="28" height="28"><span data-zh="停车位置记录">Car Locator</span></a>
+  <a class="name" href="#top" aria-label="Car Locator with AR, back to the start" data-zh-label="停车位置记录，回到开头"><img src="media/img/icon-48.png" alt="" width="28" height="28"><span><span data-zh="停车位置记录">Car Locator</span><span class="more" data-zh=""> with AR</span></span></a>
   <a class="reach" href="#end" data-zh="联系">Contact</a>
   <a class="badge" href="https://apps.apple.com/app/id1495605423"><img src="media/img/app-store-badge.svg" alt="Download on the App Store" data-zh-alt="在 App Store 下载" width="120" height="40"></a>
 </header>
@@ -44,7 +44,7 @@
     <li><a href="#compass"><span data-zh="指南针">Compass</span><i></i></a></li>
     <li><a href="#duo"><span>iPhone Duo</span><i></i></a></li>
     <li><a href="#screens"><span data-zh="界面">Screens</span><i></i></a></li>
-    <li><a href="#end"><span data-zh="联系">Contact</span><i></i></a></li>
+    <li><a href="#end"><span data-zh="联系">Contact</span><svg class="parked" aria-hidden="true"><use href="#car"/></svg></a></li>
   </ol>
   <svg class="pin" viewBox="-11.5 -50.5 23 51" aria-hidden="true"><path d="M0-50C7.2-50 11.05-43.8 11.05-38.8 11.05-31.4 1.3-1.5 0 0-1.3-1.5-11.05-31.4-11.05-38.8-11.05-43.8-7.2-50 0-50Z" fill="url(#pin-red)"/><circle cy="-38.8" r="6.7" fill="#fff"/></svg>
 </nav>
@@ -57,7 +57,7 @@
     <h1 class="paint" id="title" data-zh="找到您停的车">Find your parked car</h1>
     <div>
       <p class="lead"><span data-zh="Sure - 停车位置记录会记住您停车的地方，再透过相机画面为您指路。您可以在这里体验它在 iPhone 和 iPhone Duo 上的功能，也可以">Sure - Car Locator with AR remembers where you parked and points the way back through your camera. Try its features here, on iPhone and iPhone Duo, or </span><a href="https://apps.apple.com/app/id1495605423" data-zh="在 App Store 下载正式 App">download the actual app on the App&nbsp;Store</a><span data-zh="。">.</span></p>
-      <p class="actions"><a class="sign" href="#app" data-zh="体验功能">Try the features</a><a class="badge" href="https://apps.apple.com/app/id1495605423"><img src="media/img/app-store-badge.svg" alt="Download on the App Store" data-zh-alt="在 App Store 下载" width="120" height="40"></a></p>
+      <p class="actions"><a class="sign" href="#app" data-zh="在网页上体验">Try it on the web</a><a class="badge" href="https://apps.apple.com/app/id1495605423"><img src="media/img/app-store-badge.svg" alt="Download on the App Store" data-zh-alt="在 App Store 下载" width="120" height="40"></a></p>
       <fieldset class="pick tongue" data-language hidden><legend data-zh="语言">Language</legend><label><input type="radio" name="language-top" value="en" checked><span lang="en">English</span></label><label><input type="radio" name="language-top" value="zh"><span lang="zh-Hans">简体中文</span></label></fieldset>
     </div>
   </div>
@@ -72,7 +72,7 @@
       <div class="device open"><img src="media/screens/open-en-arrow.avif" srcset="media/screens/open-en-arrow-s.avif 952w, media/screens/open-en-arrow.avif 1902w" sizes="(max-width: 760px) 92vw, 720px" alt="The same screen on an open iPhone Duo" data-zh-alt="展开的 iPhone Duo 上的同一画面" width="1902" height="1338"></div>
       <div class="chips" data-chips hidden></div>
     </figure>
-    <div class="bay taken" aria-hidden="true"><svg class="car blue"><use href="#car"/></svg></div>
+    <div class="bay taken" aria-hidden="true"><svg class="car white"><use href="#car"/></svg></div>
   </div>
   <div class="hedge" aria-hidden="true"></div>
 </section>
@@ -83,7 +83,7 @@
   <div class="wrap split">
     <div class="words">
       <h2 id="app-title" data-zh="找不到车？跟着箭头走">Heading back? Follow the arrow</h2>
-      <p class="lead" data-zh="举起手机，箭头会在相机画面里指向您的车，距离随着脚步更新。用滑块四处看看，再往前走。">The app points at your car through the camera, with the distance on screen as you walk. Look around with the sliders, then start walking.</p>
+      <p class="lead" data-zh="举起手机，箭头会在相机画面里指向您的车，距离随着脚步更新。拖动滑块，走向您的车。">The app points at your car through the camera, with the distance on screen as you walk. Drag the slider to walk to your car.</p>
     </div>
     <div class="street">
       <div class="device iphone" id="walk-frame">
@@ -179,7 +179,7 @@
     </div>
     <div class="try flip" data-morph hidden>
       <div class="glass-stage"><img src="media/img/closeup.avif" alt="" width="1200" height="1322" loading="lazy"><button type="button" class="glass" id="morph"><svg viewBox="0 0 100 100" aria-hidden="true"><g id="morphicon"></g></svg></button></div>
-      <div class="say"><h3 data-zh="再来玩玩这个按钮">Now play with it</h3>
+      <div class="say"><h3 data-zh="放大看看这个按钮">A closer look</h3>
       <p data-zh="按钮始终显示下一次轻点会做什么，所以图标会在半秒内从准星变成路线，再变回来。轻点它，或者拖动滑块慢慢看。">The button always shows what a tap will do next, so its icon turns from a target into a route and back in half a second. Tap it, or drag through the animation yourself.</p>
       <label class="slide"><span data-zh="拖动看动画">Move through it</span><input type="range" id="morph-at" min="0" max="100" value="0" step="1"><output id="morph-out" for="morph-at"></output></label>
       <div class="row"><button type="button" id="morph-play" data-zh="播放">Play</button><button type="button" id="morph-slow" aria-pressed="false" data-zh="慢动作">Slow motion</button></div>
@@ -264,7 +264,8 @@
 </main>
 
 <footer class="lot end" id="end">
-  <div class="last-bay" aria-hidden="true"><svg class="car blue"><use href="#car"/></svg></div>
+  <svg class="shape" viewBox="0 0 600 1800" aria-hidden="true"><path d="M300 0C466 0 600 107 600 240V1000C600 1300 420 1500 300 1800 180 1500 0 1300 0 1000V240C0 107 134 0 300 0z"/></svg>
+  <div class="last-bay" aria-hidden="true"><svg class="car white"><use href="#car"/></svg></div>
   <div class="wrap">
     <p class="nearby" data-zh="您的车辆就在附近">Your car is nearby</p>
     <h2 class="paint" data-zh="谢谢一路同行">Thanks for walking along</h2>

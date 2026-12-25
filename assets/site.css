@@ -1,9 +1,9 @@
-/* A parking lot seen from above: asphalt, white paint, road signs. Every feature has its own flat color.
+/* A parking lot seen from above: ground in the app's blue, white paint, road signs. Every feature has its own flat color.
    One light, from the top left, so every shadow falls to the bottom right with a hard edge. */
 :root {
   color-scheme: light dark;
   --ink: #17303b; --soft: #4a616d; --floor: #eef2f0; --card: #fff; --line: #c9d4d3; --link: #0b5cb8; --accent: #0b63c4; --tint: #dfe8e9;
-  --asphalt: #2e4450; --paint: #f4f7f5; --yellow: #ffd23f; --shade: rgba(8, 20, 28, .32);
+  --top: #0e5c8b; --ground: #0076ba; --paint: #f4f7f5; --yellow: #ffd23f; --shade: rgba(8, 20, 28, .32);
   --text: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   --road: "DIN Condensed", "Bahnschrift", "sans-serif-condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
   --side: clamp(20px, 4vw, 56px); --bar: 60px;
@@ -17,8 +17,8 @@
 :lang(en) { --road: "DIN Condensed", "Bahnschrift", "sans-serif-condensed", "Roboto Condensed", "Arial Narrow", sans-serif; }
 * { box-sizing: border-box; }
 html { overflow-x: clip; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-/* Asphalt behind everything: Safari shows it around the page, behind the status bar and when it bounces. */
-body { margin: 0; background: var(--asphalt); color: var(--ink); font: 400 18px/1.6 var(--text); overflow-x: clip; }
+/* The blue of the top behind everything: Safari shows it around the page, behind the status bar and when it bounces. */
+body { margin: 0; background: var(--top); color: var(--ink); font: 400 18px/1.6 var(--text); overflow-x: clip; }
 img, svg, video, canvas { display: block; max-width: 100%; }
 img { height: auto; }
 h1, h2, h3, h4, p, ol, ul, dl, dd, figure { margin: 0; padding: 0; }
@@ -53,10 +53,11 @@ button, a, label, input { touch-action: manipulation; }
 :root { --badge: 120px; }
 :root:lang(zh-Hans) { --badge: 109px; }
 .bar { --gap: 20px; position: absolute; left: 0; right: 0; top: 0; z-index: 25; display: flex; align-items: center; gap: var(--gap); height: var(--bar); padding: 0 var(--side); color: #fff; }
-.scripted .bar { position: fixed; transition: background .2s, box-shadow .2s; }
-.bar.on { background: var(--asphalt); box-shadow: 0 3px 0 var(--shade); }
-.name { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-right: auto; font-weight: 700; font-size: 18px; white-space: nowrap; color: inherit; text-decoration: none; }
-.name img { border-radius: 7px; }
+.scripted .bar { position: fixed; transition: background .2s; }
+.bar.on { background: var(--top); }
+/* The hidden badge keeps its room. On a phone the name may run into it, so that it never pushes "Contact" off the screen. */
+.name { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 44px; margin-right: auto; font-weight: 700; font-size: 18px; white-space: nowrap; color: inherit; text-decoration: none; }
+.name img { flex: none; border-radius: 7px; }
 .reach { display: flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 17px; white-space: nowrap; color: inherit; text-underline-offset: .3em; translate: calc(var(--badge) + var(--gap)) 0; transition: translate .2s; }
 .bar.store .reach { translate: none; }
 /* Apple's badge: at least 40 px high, with a quarter of its height free all around. Nothing here may change or animate it. */
@@ -66,7 +67,8 @@ button, a, label, input { touch-action: manipulation; }
 .bar .badge img { height: 40px; }
 .bar.store .badge { visibility: visible; transition: visibility 0s .2s; }
 @media (max-width: 430px) { .name { gap: 8px; font-size: 17px; } .reach { font-size: 16px; } }
-/* Where name, "Contact" and badge do not fit side by side, the icon stands for the name. */
+/* Where name, "Contact" and badge do not fit side by side, the name gets shorter, and on the narrowest screens the icon stands for it. */
+@media (max-width: 479px) { .bar.store .name .more { display: none; } }
 @media (max-width: 389px) { .bar { --gap: 14px; } .bar.store .name span:lang(en) { display: none; } }
 @media (max-width: 345px) { .bar.store .name span { display: none; } }
 /* A section starts under the header, whose height its own padding makes up for. Something you tab to stays clear of it. */
@@ -92,6 +94,8 @@ a, button, input { scroll-margin-top: calc(var(--bar) + 12px); }
 /* The route starts where you are, so its first stop is the blue dot of Apple Maps: a white ring and a soft shadow. */
 .rail li:first-child i { width: 18px; height: 18px; margin-right: calc(var(--slim) / 2 - 9px); border: 3px solid #fff; background: #007aff; box-shadow: 0 1px 4px rgba(0, 20, 50, .45); }
 @media (max-width: 760px) { .rail:not(.unrolled) li:first-child i { width: 14px; height: 14px; margin-right: calc(var(--slim) / 2 - 7px); border-width: 2.5px; } }
+/* It ends at your car, like the page itself. Here it is blue, because white would not show. The car is as long as a stop has room for. */
+.rail .parked { --long: min(34px, calc(var(--row) * 1.05)); position: relative; z-index: 1; flex: none; width: calc(var(--long) * .526); height: var(--long); margin-right: calc(var(--slim) / 2 - var(--long) * .263); color: #3f7fe0; filter: drop-shadow(0 1px 1.5px rgba(0, 20, 50, .45)); }
 @media (min-width: 1240px) { .rail { right: 13px; } }
 @media (max-width: 760px) { .rail { right: 0; border-radius: 14px 0 0 14px; } .rail.unrolled { --slim: 34px; box-shadow: 0 0 0 1px rgba(20, 45, 65, .2), -4px 5px 0 var(--shade); } .rail:not(.unrolled) { --row: 21px; --slim: 20px; --room: 20px; border-radius: 10px 0 0 10px; box-shadow: 0 0 0 1px rgba(20, 45, 65, .16); } .rail:not(.unrolled) i { width: 8px; height: 8px; margin-right: 6px; border-width: 2px; } .rail:not(.unrolled) ol::before, .rail:not(.unrolled) ol::after { width: 3px; right: 8.5px; } .rail:not(.unrolled) .pin { width: 13px; height: 29px; right: 3.5px; } .rail.unrolled { --row: min(44px, calc((100dvh - var(--bar) - 46px) / 12)); } }
 @media (max-height: 560px) { .rail, .rail.unrolled { --row: calc((100dvh - var(--bar) - 46px) / 12); } }
@@ -162,11 +166,25 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 0; bo
 @media (pointer: coarse) { input[type="range"]::-webkit-slider-thumb { width: 34px; height: 34px; margin-top: -13px; border-radius: 11px; } input[type="range"]::-moz-range-thumb { width: 34px; height: 34px; border-radius: 11px; } }
 .caption { min-height: 3.1em; font-size: 17px; line-height: 1.5; max-width: 56ch; }
 
-/* Paint on asphalt */
-.lot { position: relative; background: var(--asphalt) url(../media/img/grain.png); color: #fff; }
-.lot .lead, .lot p { color: #e6eef2; }
-.paint { font-family: var(--road); font-weight: 700; font-stretch: condensed; letter-spacing: .004em; color: transparent; background: #87959d url(../media/img/paint.png) 0 0 / 384px; -webkit-background-clip: text; background-clip: text; }
-@media (forced-colors: active) { .paint { color: CanvasText; background: none; } }
+/* Paint on the blue ground */
+/* Flat colors, like the sections: one blue, and a big drop, like the tip of a map pin, in a deeper one. White text reads well on both. */
+.lot { --shape: var(--top); position: relative; overflow: hidden; overflow: clip; background: var(--ground); color: #fff; }
+.lot .wrap, .bays, .hedge { position: relative; }
+/* No edge of the shape runs through the text: its wide lower part holds all of it. */
+.end .shape { width: 900px; left: calc(max(var(--side), 50vw - 580px) - 60px); top: 0; }
+@media (max-width: 899px) { .end .shape { width: 110vw; left: -8vw; } }
+@media (max-width: 580px) { .end .shape { width: max(600px, 110vw); left: min(62vw - 300px, -10px); } }
+/* The top of the page is one color, behind the status bar, the header, the headline and the text: a deep blue with some of the gray of asphalt.
+   From there it runs down like the lower part of the app's own pin, with the same curve, to a point in the exact middle, which a phone covers. */
+.hero { isolation: isolate; background: var(--top); }
+.bays::before, .bays::after, .bay.wide::after { content: ""; position: absolute; z-index: -1; background: var(--shape); }
+.bays::before { inset: 0 0 -20px; z-index: -2; background: var(--ground); }
+.bays::after, .bay.wide::after { clip-path: polygon(0 0, 0.5% 4.22%, 1.91% 9.61%, 4.11% 15.98%, 6.99% 23.13%, 10.41% 30.87%, 14.27% 39%, 18.44% 47.35%, 22.79% 55.7%, 27.22% 63.88%, 31.59% 71.69%, 35.8% 78.94%, 39.71% 85.43%, 43.2% 90.97%, 46.16% 95.38%, 48.47% 98.45%, 50% 100%, 51.53% 98.45%, 53.84% 95.38%, 56.8% 90.97%, 60.29% 85.43%, 64.2% 78.94%, 68.41% 71.69%, 72.78% 63.88%, 77.21% 55.7%, 81.56% 47.35%, 85.73% 39%, 89.59% 30.87%, 93.01% 23.13%, 95.89% 15.98%, 98.09% 9.61%, 99.5% 4.22%, 100% 0); }
+.bays::after { inset: -1px 0 260px; }
+.bay.wide::after { display: none; left: calc(-1 * var(--side)); right: calc(-1 * var(--side)); top: -1px; bottom: -150px; }
+@media (max-width: 760px) { .bays::after { display: none; } .bay.wide::after { display: block; } }
+.lot .lead, .lot p { color: #fff; }
+.paint { font-family: var(--road); font-weight: 700; font-stretch: condensed; letter-spacing: .004em; color: #fff; }
 h1.paint, h2.paint { text-transform: uppercase; line-height: .92; }
 h1.paint:lang(zh-Hans), h2.paint:lang(zh-Hans) { font-size: clamp(50px, 6.4vw, 88px); line-height: 1.15; }
 .hedge { height: 58px; background: radial-gradient(circle at 50% 74%, #25a06a 0 41px, transparent 42px) 0 0 / 104px 100%, radial-gradient(circle at 50% 84%, #1b7c50 0 47px, transparent 48px) 52px 0 / 104px 100%, linear-gradient(#1b7c50, #1b7c50) 0 100% / 100% 16px no-repeat; }
@@ -178,7 +196,7 @@ h1.paint:lang(zh-Hans), h2.paint:lang(zh-Hans) { font-size: clamp(50px, 6.4vw, 8
 .hero .lead { margin-bottom: 22px; }
 .bays { display: grid; grid-template-columns: minmax(0, 1fr) auto auto minmax(0, 1fr); margin-top: clamp(30px, 3.2vw, 48px); }
 .bay { position: relative; display: flex; flex-direction: column; align-items: center; padding: 30px clamp(18px, 2.4vw, 34px) 58px; min-width: 0; }
-.bay::before { content: ""; position: absolute; left: -5px; top: 0; bottom: 34px; width: 10px; background: #5a6b75 url(../media/img/paint.png) 40px 0 / 384px; }
+.bay::before { content: ""; position: absolute; left: -5px; top: 0; bottom: 34px; width: 10px; background: #fff; }
 .bay:first-child::before { display: none; }
 .bay .iphone { width: clamp(190px, 21.5vw, 286px); }
 .bay .open { width: clamp(320px, 53vw, 730px); }
@@ -187,12 +205,12 @@ h1.paint:lang(zh-Hans), h2.paint:lang(zh-Hans) { font-size: clamp(50px, 6.4vw, 8
 .taken:last-child { overflow: visible; align-items: flex-start; }
 .car { width: 270px; max-width: none; height: auto; aspect-ratio: 200 / 380; overflow: visible; filter: drop-shadow(16px 18px 0 var(--shade)); }
 .car.orange { color: #ee6a3c; }
-.car.blue { color: #3f7fe0; }
+.car.white { color: #fff; }
 .bay .pause { margin-top: 28px; position: relative; z-index: 1; }
 .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; position: relative; z-index: 1; }
 .chips button { position: relative; overflow: hidden; padding: 8px 15px; }
 .chips i { position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: #0b63c4; transform: scaleX(var(--done, 0)); transform-origin: 0 50%; }
-@media (min-width: 900px) { .hero .words { grid-template-columns: minmax(0, 1.4fr) minmax(330px, 1fr); align-items: center; } }
+@media (min-width: 900px) { .hero .words { grid-template-columns: minmax(0, 1.4fr) minmax(360px, 1fr); align-items: center; } }
 @media (max-width: 760px) {
   .bays { display: block; padding: 0 var(--side); }
   .bay { padding: 34px 0 38px; }
@@ -252,6 +270,8 @@ h1.paint:lang(zh-Hans), h2.paint:lang(zh-Hans) { font-size: clamp(50px, 6.4vw, 8
 @media (min-width: 860px) { .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); grid-template-rows: auto auto 1fr; gap: 30px clamp(36px, 5.6vw, 72px); } .street { grid-area: 1 / 2 / 4 / 3; min-height: min(730px, calc(100vh - 40px)); } .split .words { align-self: end; padding-top: 24px; } .wheelhouse { align-self: start; } }
 /* On a phone: the switches come right under the picture, so you see what they do, and picture, switches and the first slider share one screen. */
 @media (max-width: 430px) { .panel .pick legend { width: 100%; margin-bottom: 6px; } }
+/* A phone has room for the picture and one control: walking to the car. */
+@media (max-width: 760px), (max-height: 480px) { [data-walk-controls] > :not(:first-child) { display: none; } }
 @media (max-width: 859px) { .panel .row { order: -1; margin: 0 0 12px; gap: 8px; } .panel .row button { flex: 1 1 auto; padding: 8px 10px; } }
 @media (max-width: 760px) { .split { gap: 34px; } .street { --frame: clamp(190px, calc((100svh - 230px) * .505), 62vw); } .street .device { transition: none; } .street .iphone { width: var(--frame); } .street .closed { width: min(74vw, calc(var(--frame) * 1.5)); } }
 
@@ -383,13 +403,13 @@ h1.paint:lang(zh-Hans), h2.paint:lang(zh-Hans) { font-size: clamp(50px, 6.4vw, 8
 
 /* The end */
 .last-bay { display: none; }
-@media (min-width: 1100px) { .end { overflow: hidden; overflow: clip; } .last-bay { display: grid; place-items: center; position: absolute; right: max(4vw, calc(50% - 600px)); top: 70px; bottom: -20px; width: 330px; } .last-bay::before, .last-bay::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: #5a6b75 url(../media/img/paint.png) 0 0 / 384px; } .last-bay::after { left: auto; right: 0; } .end .wrap { padding-right: 420px; } }
+@media (min-width: 1100px) { .end { overflow: hidden; overflow: clip; } .last-bay { display: grid; place-items: center; position: absolute; right: max(4vw, calc(50% - 600px)); top: 70px; bottom: -20px; width: 330px; } .last-bay::before, .last-bay::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: #fff; } .last-bay::after { left: auto; right: 0; } .end .wrap { padding-right: 420px; } }
 .end { min-height: calc(100svh - var(--bar)); padding: clamp(80px, 9vw, 130px) 0 clamp(60px, 7vw, 90px); }
 .end h1, .end h2 { font-size: clamp(52px, 8vw, 92px); margin: 30px 0; }
 main.end { min-height: 100vh; }
 .end .lead { margin-bottom: 26px; }
 .end .actions { margin-bottom: 44px; }
-.end .small { margin-top: 14px; color: #d3dfe5; }
+.end .small { margin-top: 14px; }
 .nearby { display: inline-block; padding: 14px 26px; border-radius: 16px; background: #08664a; color: #fff !important; font-size: clamp(20px, 2.4vw, 30px); font-weight: 700; letter-spacing: -.01em; }
 
 /* Between phone and desktop the route lies close to the text, so the text keeps away from it. */

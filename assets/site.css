@@ -165,6 +165,11 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 0; bo
 .lot, .level { --thumb: var(--yellow); }
 @media (pointer: coarse) { input[type="range"]::-webkit-slider-thumb { width: 34px; height: 34px; margin-top: -13px; border-radius: 11px; } input[type="range"]::-moz-range-thumb { width: 34px; height: 34px; border-radius: 11px; } }
 .caption { min-height: 3.1em; font-size: 17px; line-height: 1.5; max-width: 56ch; }
+/* Everything a changing text can say lies in the same place, unseen but for the first, so the longest sets the size. */
+.steady { display: grid; }
+button.steady { align-content: center; }
+.steady > * { grid-area: 1 / 1; }
+.steady > :not(:first-child) { visibility: hidden; }
 
 /* Paint on the blue ground */
 /* Flat colors, like the sections. Only the ground of the parking bays is the lighter blue. */

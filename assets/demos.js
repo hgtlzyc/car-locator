@@ -4,6 +4,11 @@
 const one = (s, r = document) => r.querySelector(s), all = (s, r = document) => [...r.querySelectorAll(s)];
 // The language of the page. Demos draw again when it changes.
 const say = (en, zh) => document.documentElement.lang === 'en' ? en : zh, listen = redraw => addEventListener('language', redraw);
+// A text that changes keeps the room of the longest thing it can say, so nothing around it jumps. Returns how to change it.
+const steady = (e, choices) => {
+  const line = text => Object.assign(document.createElement('span'), { textContent: text }), now = line(''), room = () => e.replaceChildren(now, ...choices().map(line));
+  e.classList.add('steady'); room(); listen(room); return text => { now.textContent = text; };
+};
 const calm = matchMedia('(prefers-reduced-motion: reduce)'), mix = (a, b, t) => a + (b - a) * t, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
 /* Walk the street */
@@ -128,14 +133,20 @@ function glider(draw, changed = () => {}) {
 /* One button on the map */
 const lab = one('[data-mapdemo]');
 if (lab) {
-  const view = one('#mapview'), world = one('#mapworld'), route = one('#maproute'), button = one('#mapbutton'), icon = glider(focusIcon(one('#mapicon'), r => { button.style.borderRadius = `${r}%`; })), caption = one('#map-caption'), forget = one('#map-forget');
+  const view = one('#mapview'), world = one('#mapworld'), route = one('#maproute'), button = one('#mapbutton'), icon = glider(focusIcon(one('#mapicon'), r => { button.style.borderRadius = `${r}%`; })), forget = one('#map-forget');
   const poses = { me: [320 - 112 * 2.1, 225 - 128 * 2.1, 2.1], route: [320 - 285 * 1.12, 225 - 270 * 1.12, 1.12] }; let mode = 'me', saved = true, pose = [...poses.me], motion = 0;
   const paint = () => world.setAttribute('transform', `translate(${pose[0].toFixed(1)} ${pose[1].toFixed(1)}) scale(${pose[2].toFixed(3)})`);
   const glide = to => { cancelAnimationFrame(motion); const from = [...pose], start = performance.now(), time = calm.matches ? 1 : 620; const step = t => { const k = Math.min(1, (t - start) / time), e = 1 - (1 - k) ** 3; pose = from.map((v, i) => mix(v, to[i], e)); paint(); if (k < 1) motion = requestAnimationFrame(step); }; motion = requestAnimationFrame(step); };
+  const notes = () => ({
+    me: say('Zoomed in on you. The button shows a route: tap it to see the whole way back.', '地图已放大到您的位置。按钮显示的是路线：轻点即可看到整条回去的路。'),
+    route: say('You, your car and the whole route. The button shows a target: tap it to return to where you are.', '您、您的车和整条路线都在画面里。按钮显示的是准星：轻点即可回到您的位置。'),
+    free: say('You moved the map, so the app leaves it where you put it. One tap brings you back.', '您移动了地图，App 就让它停在那里。轻点一下按钮即可回来。'),
+    unsaved: say('Nothing is saved, so there’s no route to show. The button only finds you.', '没有保存位置，也就没有路线可显示。按钮只会找到您自己。'),
+  });
+  const names = () => [say('Forget the car', '忘掉车的位置'), say('Save the car', '保存车的位置')], note = steady(one('#map-caption'), () => Object.values(notes())), name = steady(forget, names);
   const tell = () => {
-    const next = mode === 'me' && saved ? 1 : 0; if (next !== icon.goal) icon.to(next); button.setAttribute('aria-label', next ? say('Show the whole route', '显示完整路线') : say('Show where I am', '显示我的位置')); forget.textContent = saved ? say('Forget the car', '忘掉车的位置') : say('Save the car again', '重新保存车的位置'); route.style.opacity = saved ? 1 : 0;
-    caption.textContent = !saved ? say('Nothing is saved, so there’s no route to show. The button only finds you.', '没有保存位置，也就没有路线可显示。按钮只会找到您自己。') : mode === 'me' ? say('Zoomed in on you. The button shows a route: tap it to see the whole way back.', '地图已放大到您的位置。按钮显示的是路线：轻点即可看到整条回去的路。')
-      : mode === 'route' ? say('You, your car and the whole route. The button shows a target: tap it to return to where you are.', '您、您的车和整条路线都在画面里。按钮显示的是准星：轻点即可回到您的位置。') : say('You moved the map, so the app leaves it where you put it. One tap brings you back.', '您移动了地图，App 就让它停在那里。轻点一下按钮即可回来。');
+    const next = mode === 'me' && saved ? 1 : 0; if (next !== icon.goal) icon.to(next); button.setAttribute('aria-label', next ? say('Show the whole route', '显示完整路线') : say('Show where I am', '显示我的位置')); name(names()[saved ? 0 : 1]); route.style.opacity = saved ? 1 : 0;
+    note(notes()[saved ? mode : 'unsaved']);
   };
   const go = next => { target = null; mode = next; if (poses[next]) glide(poses[next]); tell(); }, tap = () => go(mode === 'me' && saved ? 'route' : 'me');
   one('#map-tap').onclick = tap; button.onclick = tap;

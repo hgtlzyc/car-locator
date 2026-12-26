@@ -190,7 +190,7 @@ if (shots && parts.length) {
     shots.className = `shots${device === 'all' ? '' : ' one'}${device === 'open' ? ' wide' : ''}`;
     shots.replaceChildren(...parts.map(part => {
       const set = make('div', { className: 'set' }, ...wanted.map(d => { const i = list.push({ device: d, language, part }) - 1, img = screen(make('img', { loading: 'lazy' }), d, language, part, device !== 'all' ? '340px' : d === 'open' ? '190px' : '95px'); return make('button', { type: 'button', onclick: () => open(i) }, make('div', { className: `device ${d}` }, img)); }));
-      return make('div', { className: 'shot' }, set, make('h3', { textContent: part.name }));
+      return make('div', { className: 'shot' }, make('h3', { textContent: part.name }), set);
     }));
   };
   all('input[name="gallery-device"], input[name="gallery-language"]').forEach(r => { r.onchange = fill; }); one('[data-gallery-controls]').hidden = false; fill(); listen(fill);

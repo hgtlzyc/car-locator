@@ -387,7 +387,7 @@ h1.paint:lang(zh-Hans), h2.paint:lang(zh-Hans) { font-size: clamp(50px, 6.4vw, 8
 .shots.one { grid-template-columns: repeat(auto-fill, minmax(min(44%, 210px), 1fr)); }
 .shots.one.wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
 @media (max-width: 760px) { .shots { gap: 40px 24px; } .shots.one:not(.wide) { grid-template-columns: 1fr 1fr; } }
-.shot { display: grid; gap: 16px; align-content: end; }
+.shot { display: grid; gap: 16px; align-content: start; }
 .shot h3 { font-size: 19px; }
 .shot div.set { display: flex; align-items: flex-end; gap: 14px; }
 .shot button { flex: 1 1 100%; min-width: 0; padding: 0; border: 0; background: none; transition: translate .2s; }

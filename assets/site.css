@@ -73,6 +73,14 @@ button, a, label, input { touch-action: manipulation; }
 @media (max-width: 345px) { .bar.store .name span { display: none; } }
 /* A section starts under the header, whose height its own padding makes up for. Something you tab to stays clear of it. */
 a, button, input { scroll-margin-top: calc(var(--bar) + 12px); }
+/* A heading links to its own part of the page, so people can share that address. Beside it, a sign shows while you point at it or tab to it. */
+.linked { position: relative; }
+.linked a { color: inherit; text-decoration: none; }
+.linked svg { --sign: clamp(16px, .46em, 28px); position: absolute; right: 100%; top: calc(.5lh - var(--sign) / 2); width: calc(var(--sign) + 6px); height: var(--sign); padding-right: 6px; opacity: 0; pointer-events: none; transition: opacity .15s; }
+.linked a:focus-visible svg { opacity: 1; }
+@media (hover: hover) { .linked svg { pointer-events: auto; } .linked:hover svg { opacity: 1; } }
+/* These have no padding of their own that the header could cover. */
+.try, .also > div { scroll-margin-top: calc(var(--bar) + 24px); }
 
 /* The way through the page, in the app's colors: a blue route with a stop for each section, and the red pin where you are.
    It lies at the edge like the scroll bar of a phone, and opens when you point at it, tab into it or hold it. */

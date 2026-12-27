@@ -143,7 +143,7 @@ if (lab) {
     free: say('You moved the map, so the app leaves it where you put it. One tap brings you back.', '您移动了地图，App 就让它停在那里。轻点一下按钮即可回来。'),
     unsaved: say('Nothing is saved, so there’s no route to show. The button only finds you.', '没有保存位置，也就没有路线可显示。按钮只会找到您自己。'),
   });
-  const names = () => [say('Forget the car', '忘掉车的位置'), say('Save the car', '保存车的位置')], note = steady(one('#map-caption'), () => Object.values(notes())), name = steady(forget, names);
+  const names = () => [say('Remove saved location', '删除保存的位置'), say('Save car location', '保存车的位置')], note = steady(one('#map-caption'), () => Object.values(notes())), name = steady(forget, names);
   const tell = () => {
     const next = mode === 'me' && saved ? 1 : 0; if (next !== icon.goal) icon.to(next); button.setAttribute('aria-label', next ? say('Show the whole route', '显示完整路线') : say('Show where I am', '显示我的位置')); name(names()[saved ? 0 : 1]); route.style.opacity = saved ? 1 : 0;
     note(notes()[saved ? mode : 'unsaved']);

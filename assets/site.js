@@ -216,9 +216,9 @@ addEventListener('scroll', () => { const y = scrollY, t = performance.now(), fas
 addEventListener('scrollend', arrive); addEventListener('resize', dock); dock();
 addEventListener('scroll', () => { if (!waiting) { waiting = true; requestAnimationFrame(where); } }, { passive: true }); addEventListener('resize', where); where();
 // By touch: a swipe over the route scrolls the page as anywhere else. A tap opens it. Holding it opens it and lets you slide through the page.
-// Scripts have changed the height of the page, so go to the section in the address again. Safari may not have gone there at all.
-const asked = location.hash.length > 1 && places.find(p => `#${p.id}` === location.hash);
-if (asked) for (const wait of [Promise.resolve(), pageIsHere]) wait.then(() => { if (scrollY < 4 || Math.abs(asked.getBoundingClientRect().top) < 400) asked.scrollIntoView({ behavior: 'instant' }); });
+// Scripts have changed the height of the page, so go to the part in the address again. Safari may not have gone there at all, and the demos only show once their script has run.
+const asked = document.getElementById(location.hash.slice(1)), demosAreHere = new Promise(done => addEventListener('DOMContentLoaded', done, { once: true }));
+if (asked) for (const wait of [Promise.resolve(), demosAreHere, pageIsHere]) wait.then(() => { if (scrollY < 4 || Math.abs(asked.getBoundingClientRect().top) < 400) asked.scrollIntoView({ behavior: 'instant' }); });
 let start = 0, opening = 0, closing = 0, sliding = false, picked = -1;
 const show = open => { clearTimeout(closing); rail.classList.toggle('unrolled', open); }, later = time => { clearTimeout(closing); closing = setTimeout(() => show(false), time); };
 const slide = y => { const box = rail.firstElementChild.getBoundingClientRect(), i = Math.max(0, Math.min(last, Math.floor((y - box.top) / box.height * (last + 1)))); if (i !== picked) { picked = i; places[i].scrollIntoView({ behavior: 'instant' }); } };
